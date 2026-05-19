@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Battle of Oranges – CDC Class 10 English Ch. 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange:      #FF6B1A;
+  --orange-light:#FFA552;
+  --orange-glow: #FF8C3A;
+  --gold:        #C8882A;
+  --dark:        #0A0704;
+  --dark2:       #120D08;
+  --dark3:       #1C1410;
+  --cream:       #F5E8D0;
+  --text-light:  #F0DEC0;
+  --text-dim:    #A08060;
+  --glass-bg:    rgba(255,107,26,.08);
+  --glass-border:rgba(255,140,58,.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--dark);
+  color: var(--text-light);
+  font-family: 'Lato', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ───── NOISE OVERLAY ───── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.04; mix-blend-mode:overlay;
+}
+
+/* ───── SLIDE ENGINE ───── */
+.slide-container { width:100%; }
+
+.slide {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 40px;
+}
+
+/* ───── SHARED BG LAYERS ───── */
+.bg-layer {
+  position:absolute; inset:0; z-index:0;
+  background-size:cover; background-position:center;
+}
+.bg-overlay {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+}
+.slide-content {
+  position:relative; z-index:10;
+  width:100%; max-width:1100px;
+  margin:0 auto;
+}
+
+/* ───── SLIDE NAV ───── */
+.nav-bar {
+  position: fixed;
+  bottom: 28px; left: 50%; transform: translateX(-50%);
+  z-index: 9999;
+  display: flex; gap: 10px; align-items: center;
+  background: rgba(10,7,4,.7);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  padding: 10px 20px;
+  border-radius: 50px;
+  box-shadow: 0 8px 32px rgba(255,107,26,.15);
+}
+.nav-bar button {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-dim); font-family:'Lato',sans-serif;
+  font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+  padding: 6px 14px; border-radius:30px;
+  transition: all .3s;
+}
+.nav-bar button:hover, .nav-bar button.active {
+  color: var(--orange); background: rgba(255,107,26,.12);
+}
+.nav-bar .nav-dot {
+  width:6px; height:6px; border-radius:50%;
+  background: var(--glass-border); cursor:pointer;
+  transition: all .3s;
+}
+.nav-bar .nav-dot.active { background: var(--orange); transform:scale(1.4); }
+.nav-progress {
+  width:1px; height:24px; background:var(--glass-border);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 1 – COVER
+═══════════════════════════════════════════════════ */
+#s1 {
+  background: radial-gradient(ellipse 80% 70% at 30% 50%,
+    #3D1A00 0%, #1C0A00 35%, var(--dark) 80%);
+}
+#s1 .bg-overlay {
+  background:
+    radial-gradient(ellipse 50% 60% at 75% 45%, rgba(255,107,26,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 20% 80%, rgba(200,136,42,.12) 0%, transparent 55%);
+}
+
+/* Citrus texture rings */
+.citrus-ring {
+  position:absolute; border-radius:50%;
+  border: 1px solid rgba(255,140,58,.06);
+  animation: citrus-pulse 8s ease-in-out infinite;
+}
+.citrus-ring:nth-child(1){width:600px;height:600px;top:50%;left:72%;transform:translate(-50%,-50%);animation-delay:0s;}
+.citrus-ring:nth-child(2){width:420px;height:420px;top:50%;left:72%;transform:translate(-50%,-50%);animation-delay:1.5s;}
+.citrus-ring:nth-child(3){width:250px;height:250px;top:50%;left:72%;transform:translate(-50%,-50%);animation-delay:3s;}
+@keyframes citrus-pulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04);}}
+
+/* Floating 3D oranges */
+.float-orange {
+  position:absolute;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 32%,
+    #FFE0A0 0%, #FF8C3A 30%, #D94F00 65%, #7A2700 100%);
+  box-shadow:
+    inset -8px -8px 20px rgba(0,0,0,.5),
+    inset 4px 4px 12px rgba(255,220,120,.4),
+    0 20px 60px rgba(200,80,0,.4),
+    0 4px 16px rgba(255,120,40,.3);
+  animation: float-bob linear infinite;
+}
+.fo1{width:110px;height:110px;top:12%;left:65%;animation-duration:7s;animation-delay:0s;}
+.fo2{width:70px;height:70px;top:72%;left:78%;animation-duration:9s;animation-delay:-2s;}
+.fo3{width:50px;height:50px;top:25%;left:85%;animation-duration:6s;animation-delay:-4s;}
+.fo4{width:85px;height:85px;top:55%;left:60%;animation-duration:11s;animation-delay:-1s;}
+.fo5{width:35px;height:35px;top:80%;left:55%;animation-duration:8s;animation-delay:-3s;}
+@keyframes float-bob{
+  0%{transform:translateY(0) rotate(0deg);}
+  25%{transform:translateY(-18px) rotate(5deg);}
+  50%{transform:translateY(-8px) rotate(-3deg);}
+  75%{transform:translateY(-22px) rotate(6deg);}
+  100%{transform:translateY(0) rotate(0deg);}
+}
+
+/* Cinematic side light shaft */
+.light-shaft {
+  position:absolute; top:0; right:30%;
+  width:3px; height:100%;
+  background: linear-gradient(to bottom,
+    transparent 0%, rgba(255,140,58,.25) 30%,
+    rgba(255,200,100,.15) 60%, transparent 100%);
+  filter:blur(8px);
+  animation: shaft-flicker 5s ease-in-out infinite;
+}
+@keyframes shaft-flicker{0%,100%{opacity:.6;}50%{opacity:1;}}
+
+.cover-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter:blur(12px);
+  padding:8px 20px; border-radius:30px;
+  font-family:'Cinzel',serif; font-size:12px; letter-spacing:.18em;
+  color:var(--orange-light); text-transform:uppercase;
+  margin-bottom:28px;
+  box-shadow:0 0 20px rgba(255,107,26,.1);
+  animation: fade-up .8s ease both;
+}
+.cover-badge::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:var(--orange); box-shadow:0 0 8px var(--orange);
+}
+
+.cover-title {
+  font-family:'Cinzel Decorative',serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight:900; line-height:1.05;
+  color: var(--cream);
+  text-shadow:
+    0 0 80px rgba(255,107,26,.5),
+    0 0 30px rgba(255,140,58,.3),
+    0 4px 20px rgba(0,0,0,.8);
+  animation: fade-up .9s .2s ease both;
+}
+.cover-title span {
+  color: var(--orange);
+  text-shadow:
+    0 0 40px rgba(255,107,26,.8),
+    0 0 80px rgba(255,107,26,.4);
+}
+
+.cover-subtitle {
+  font-family:'Cinzel',serif; font-size:1rem; letter-spacing:.22em;
+  color: var(--text-dim); text-transform:uppercase; margin-top:16px;
+  animation: fade-up 1s .4s ease both;
+}
+
+.cover-line {
+  width:200px; height:1px;
+  background: linear-gradient(to right, transparent, var(--orange), transparent);
+  margin: 28px 0;
+  animation: fade-up 1s .5s ease both;
+}
+
+.cover-desc {
+  max-width:560px; font-size:1.05rem; line-height:1.8;
+  color:var(--text-dim); letter-spacing:.03em;
+  animation: fade-up 1s .6s ease both;
+}
+
+.cover-scroll-hint {
+  position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--text-dim); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  animation: fade-up 1.2s 1.2s ease both;
+}
+.scroll-arrow {
+  width:20px; height:20px; border-right:1px solid var(--orange);
+  border-bottom:1px solid var(--orange);
+  transform:rotate(45deg);
+  animation: bounce-down 2s ease-in-out infinite;
+}
+@keyframes bounce-down{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(6px);}}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 2 – INTRODUCTION
+═══════════════════════════════════════════════════ */
+#s2 {
+  background: linear-gradient(135deg, #0D0800 0%, #1A0E04 40%, #0A0603 100%);
+}
+#s2 .bg-overlay {
+  background: radial-gradient(ellipse 60% 50% at 85% 20%, rgba(255,107,26,.12) 0%, transparent 55%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 3 – ORIGIN & HISTORY
+═══════════════════════════════════════════════════ */
+#s3 {
+  background: linear-gradient(160deg, #100800 0%, #1E1000 50%, #080503 100%);
+}
+#s3 .bg-overlay {
+  background: radial-gradient(ellipse 70% 40% at 10% 80%, rgba(200,136,42,.15) 0%, transparent 60%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 4 – FESTIVAL CELEBRATION
+═══════════════════════════════════════════════════ */
+#s4 {
+  background: linear-gradient(140deg, #0E0600 0%, #1F1000 60%, #0C0800 100%);
+}
+#s4 .bg-overlay {
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255,107,26,.14) 0%, transparent 60%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 5 – SYMBOLISM
+═══════════════════════════════════════════════════ */
+#s5 {
+  background: linear-gradient(150deg, #0A0500 0%, #180C00 55%, #080503 100%);
+}
+#s5 .bg-overlay {
+  background: radial-gradient(ellipse 55% 55% at 80% 50%, rgba(255,140,58,.11) 0%, transparent 55%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 6 – PARTICIPANTS
+═══════════════════════════════════════════════════ */
+#s6 {
+  background: linear-gradient(120deg, #0C0700 0%, #1A0D00 50%, #090602 100%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 7 – CULTURAL IMPORTANCE
+═══════════════════════════════════════════════════ */
+#s7 {
+  background: linear-gradient(170deg, #0F0800 0%, #1C1100 50%, #0A0603 100%);
+}
+#s7 .bg-overlay {
+  background: radial-gradient(ellipse 60% 50% at 20% 60%, rgba(255,107,26,.10) 0%, transparent 55%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 8 – INTERESTING FACTS
+═══════════════════════════════════════════════════ */
+#s8 {
+  background: linear-gradient(135deg, #0B0700 0%, #1D1100 55%, #080502 100%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 9 – CONCLUSION
+═══════════════════════════════════════════════════ */
+#s9 {
+  background: radial-gradient(ellipse 90% 80% at 50% 50%, #2A1200 0%, #0D0700 60%, var(--dark) 100%);
+}
+
+/* ═══════════════════════════════════════════════════
+   SLIDE 10 – THANK YOU
+═══════════════════════════════════════════════════ */
+#s10 {
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, #3D1A00 0%, #1C0A00 40%, var(--dark) 85%);
+  text-align:center;
+}
+
+/* ───── SHARED COMPONENTS ───── */
+.slide-label {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Cinzel',serif; font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--orange);
+  margin-bottom:14px;
+}
+.slide-label::before {
+  content:'';
+  width:30px; height:1px;
+  background: linear-gradient(to right, transparent, var(--orange));
+}
+.slide-label::after {
+  content:'';
+  width:30px; height:1px;
+  background: linear-gradient(to left, transparent, var(--orange));
+}
+
+.slide-title {
+  font-family:'Cinzel Decorative',serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight:700; line-height:1.15;
+  color:var(--cream);
+  text-shadow: 0 0 40px rgba(255,107,26,.3), 0 2px 12px rgba(0,0,0,.7);
+  margin-bottom:10px;
+}
+.slide-title span { color:var(--orange); }
+
+.section-divider {
+  width:80px; height:2px;
+  background: linear-gradient(to right, var(--orange), transparent);
+  margin: 16px 0 24px;
+}
+
+.slide-body {
+  font-size: clamp(.88rem, 1.5vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--text-dim);
+  letter-spacing:.02em;
+  max-width:720px;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255,107,26,.06);
+  border: 1px solid rgba(255,140,58,.18);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  padding: 28px 32px;
+  box-shadow:
+    0 8px 40px rgba(0,0,0,.4),
+    inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative; overflow:hidden;
+}
+.glass-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,140,58,.04) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* Timeline */
+.timeline {
+  display:flex; flex-direction:column; gap:0;
+  position:relative; padding-left:36px;
+}
+.timeline::before {
+  content:'';
+  position:absolute; left:10px; top:8px; bottom:8px; width:1px;
+  background: linear-gradient(to bottom, var(--orange), rgba(200,136,42,.2));
+}
+.timeline-item { position:relative; padding:0 0 28px; }
+.timeline-item:last-child { padding-bottom:0; }
+.timeline-dot {
+  position:absolute; left:-30px; top:4px;
+  width:12px; height:12px; border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 14px rgba(255,107,26,.8), 0 0 28px rgba(255,107,26,.3);
+}
+.timeline-year {
+  font-family:'Cinzel',serif; font-size:11px; letter-spacing:.15em;
+  color:var(--orange); text-transform:uppercase; margin-bottom:4px;
+}
+.timeline-text {
+  font-size:.92rem; line-height:1.7; color:var(--text-dim);
+}
+
+/* Info grid */
+.info-grid {
+  display:grid; gap:20px;
+}
+.info-grid.cols-2 { grid-template-columns:1fr 1fr; }
+.info-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
+
+.info-card {
+  background: rgba(255,107,26,.05);
+  border: 1px solid rgba(255,140,58,.14);
+  border-radius:14px;
+  padding:22px 24px;
+  position:relative; overflow:hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+.info-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(255,107,26,.2);
+}
+.info-card::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,140,58,.04) 0%,transparent 60%);
+}
+.info-card .card-icon {
+  font-size:2rem; margin-bottom:12px; display:block;
+  filter:drop-shadow(0 0 8px rgba(255,107,26,.5));
+}
+.info-card .card-title {
+  font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.14em;
+  color:var(--orange); text-transform:uppercase; margin-bottom:8px;
+}
+.info-card .card-text {
+  font-size:.88rem; line-height:1.7; color:var(--text-dim);
+}
+
+/* Participant 3D card */
+.participant-card {
+  background: rgba(255,107,26,.06);
+  border: 1px solid rgba(255,140,58,.2);
+  border-radius:18px;
+  padding:26px 24px;
+  position:relative; overflow:hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.03);
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275), box-shadow .4s;
+}
+.participant-card:hover {
+  transform:translateY(-8px) rotateX(3deg);
+  box-shadow: 0 30px 80px rgba(255,107,26,.25);
+}
+.participant-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(to right, transparent, var(--orange), transparent);
+}
+.p-icon { font-size:2.5rem; margin-bottom:14px; display:block; }
+.p-name {
+  font-family:'Cinzel',serif; font-size:.9rem; letter-spacing:.1em;
+  color:var(--cream); text-transform:uppercase; margin-bottom:8px;
+}
+.p-role {
+  font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--orange); margin-bottom:12px;
+}
+.p-desc { font-size:.85rem; line-height:1.7; color:var(--text-dim); }
+
+/* Fact card */
+.fact-card {
+  background: rgba(255,107,26,.07);
+  border: 1px solid rgba(255,140,58,.2);
+  border-radius:16px;
+  padding:24px;
+  text-align:center;
+  position:relative; overflow:hidden;
+  transition:transform .3s, box-shadow .3s;
+}
+.fact-card:hover {
+  transform:scale(1.04);
+  box-shadow:0 12px 40px rgba(255,107,26,.25);
+}
+.fact-number {
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(2rem,4vw,3rem); font-weight:900;
+  color:var(--orange);
+  text-shadow:0 0 30px rgba(255,107,26,.6);
+  line-height:1;
+}
+.fact-unit {
+  font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.15em;
+  color:var(--orange-light); text-transform:uppercase; margin-top:4px;
+}
+.fact-desc {
+  font-size:.85rem; line-height:1.6; color:var(--text-dim); margin-top:10px;
+}
+
+/* Symbol card */
+.symbol-row {
+  display:flex; align-items:flex-start; gap:20px;
+  padding:18px 0; border-bottom:1px solid rgba(255,140,58,.08);
+}
+.symbol-row:last-child { border-bottom:none; }
+.sym-icon {
+  width:50px; height:50px; border-radius:12px; flex-shrink:0;
+  background:rgba(255,107,26,.1);
+  border:1px solid rgba(255,140,58,.2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem;
+  box-shadow:0 0 20px rgba(255,107,26,.15);
+}
+.sym-title {
+  font-family:'Cinzel',serif; font-size:.85rem; letter-spacing:.1em;
+  color:var(--cream); text-transform:uppercase; margin-bottom:6px;
+}
+.sym-text { font-size:.88rem; line-height:1.7; color:var(--text-dim); }
+
+/* Glow line accent */
+.glow-accent {
+  position:absolute;
+  background:linear-gradient(90deg, transparent, var(--orange), transparent);
+  height:1px; opacity:.5;
+}
+
+/* Big quote */
+.big-quote {
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.2rem,2.5vw,1.8rem);
+  line-height:1.6; color:var(--cream);
+  text-shadow:0 0 30px rgba(255,107,26,.3);
+  position:relative; padding:24px 0 24px 40px;
+}
+.big-quote::before {
+  content:'"';
+  position:absolute; left:0; top:10px;
+  font-size:4rem; color:var(--orange); opacity:.5;
+  font-family:'Georgia',serif; line-height:1;
+}
+
+/* Map dot visual */
+.italy-visual {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.map-pin {
+  width:14px; height:14px; border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 20px rgba(255,107,26,.9), 0 0 40px rgba(255,107,26,.4);
+  animation:pin-pulse 2s ease-in-out infinite;
+}
+@keyframes pin-pulse{0%,100%{box-shadow:0 0 20px rgba(255,107,26,.9),0 0 40px rgba(255,107,26,.4);}50%{box-shadow:0 0 30px rgba(255,107,26,1),0 0 60px rgba(255,107,26,.6);}}
+.map-label {
+  font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.14em;
+  color:var(--orange); text-transform:uppercase;
+}
+
+/* Thank you big */
+.ty-title {
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(3.5rem,9vw,7rem);
+  font-weight:900; color:var(--cream);
+  text-shadow:
+    0 0 80px rgba(255,107,26,.6),
+    0 0 160px rgba(255,107,26,.3);
+  line-height:1;
+  animation: ty-glow 3s ease-in-out infinite;
+}
+@keyframes ty-glow{
+  0%,100%{text-shadow:0 0 80px rgba(255,107,26,.6),0 0 160px rgba(255,107,26,.3);}
+  50%{text-shadow:0 0 100px rgba(255,107,26,.9),0 0 200px rgba(255,107,26,.5);}
+}
+
+/* Parallax particles */
+.particle {
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle,rgba(255,140,58,.8),transparent);
+  animation:particle-float linear infinite;
+}
+@keyframes particle-float{
+  0%{transform:translateY(100vh) rotate(0deg); opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:.5;}
+  100%{transform:translateY(-20vh) rotate(720deg); opacity:0;}
+}
+
+/* Slide number */
+.slide-num {
+  position:absolute; top:30px; right:40px;
+  font-family:'Cinzel',serif; font-size:11px; letter-spacing:.18em;
+  color:var(--glass-border);
+}
+
+/* ───── ANIMATIONS ───── */
+@keyframes fade-up {
+  from{ opacity:0; transform:translateY(24px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+
+.anim-fadeup { animation:fade-up .8s ease both; }
+.anim-fadeup-1 { animation:fade-up .8s .1s ease both; }
+.anim-fadeup-2 { animation:fade-up .8s .2s ease both; }
+.anim-fadeup-3 { animation:fade-up .8s .3s ease both; }
+.anim-fadeup-4 { animation:fade-up .8s .4s ease both; }
+.anim-fadeup-5 { animation:fade-up .8s .5s ease both; }
+.anim-fadeup-6 { animation:fade-up .8s .6s ease both; }
+.anim-fadeup-7 { animation:fade-up .8s .7s ease both; }
+
+/* Two-column */
+.two-col {
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+}
+.three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+/* Orange decorative shape */
+.deco-sphere {
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,
+    rgba(255,220,120,.6) 0%, rgba(255,140,58,.4) 40%,
+    rgba(200,80,20,.2) 70%, transparent 100%);
+  filter:blur(40px);
+  pointer-events:none;
+}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:768px){
+  .two-col,.three-col,.info-grid.cols-2,.info-grid.cols-3{grid-template-columns:1fr;}
+  .slide{padding:50px 24px;}
+}
+
+/* ───── SLIDE-SPECIFIC ORNAMENTS ───── */
+.corner-ornament {
+  position:absolute; width:80px; height:80px;
+  border-color:rgba(255,140,58,.2); border-style:solid;
+}
+.corner-ornament.tl{ top:20px; left:20px; border-width:1px 0 0 1px; }
+.corner-ornament.br{ bottom:20px; right:20px; border-width:0 1px 1px 0; }
+
+/* Progress bar top */
+.progress-bar-top {
+  position:fixed; top:0; left:0; height:2px; z-index:99999;
+  background:linear-gradient(to right, var(--orange), var(--gold));
+  transition:width .4s ease;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar-top" id="progressBar"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 1 – COVER                            -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s1">
+  <!-- Citrus rings -->
+  <div class="citrus-ring"></div>
+  <div class="citrus-ring"></div>
+  <div class="citrus-ring"></div>
+
+  <!-- Background glow -->
+  <div class="bg-overlay"></div>
+  <div class="light-shaft"></div>
+  <div class="deco-sphere" style="width:500px;height:500px;right:-100px;top:50%;transform:translateY(-50%);opacity:.7;"></div>
+
+  <!-- Floating oranges -->
+  <div class="float-orange fo1"></div>
+  <div class="float-orange fo2"></div>
+  <div class="float-orange fo3"></div>
+  <div class="float-orange fo4"></div>
+  <div class="float-orange fo5"></div>
+
+  <!-- Particles -->
+  <div class="particle" style="width:4px;height:4px;left:10%;animation-duration:12s;animation-delay:0s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:25%;animation-duration:15s;animation-delay:-4s;"></div>
+  <div class="particle" style="width:5px;height:5px;left:40%;animation-duration:10s;animation-delay:-7s;"></div>
+
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+  <div class="slide-num">01 / 10</div>
+
+  <div class="slide-content">
+    <div class="cover-badge">CDC Nepal · Class 10 · Chapter 2</div>
+    <h1 class="cover-title">The Battle<br>of <span>Oranges</span></h1>
+    <div class="cover-subtitle">A Festival of Fire, Freedom & Flying Fruit</div>
+    <div class="cover-line"></div>
+    <p class="cover-desc">
+      Every February in Ivrea, Italy, thousands of citizens re-enact a medieval battle using oranges — transforming the streets into a spectacular, citrus-scented battlefield. This is their story.
+    </p>
+  </div>
+
+  <div class="cover-scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 2 – INTRODUCTION                     -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s2">
+  <div class="bg-overlay"></div>
+  <div class="deco-sphere" style="width:380px;height:380px;right:-60px;bottom:-60px;opacity:.5;"></div>
+  <div class="slide-num">02 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Introduction</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">What Is the <span>Battle of Oranges?</span></h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="two-col" style="gap:48px; margin-top:10px;">
+      <div class="anim-fadeup-3">
+        <p class="slide-body" style="margin-bottom:20px;">
+          The <strong style="color:var(--cream)">Battle of Oranges</strong> (Italian: <em>La Battaglia delle Arance</em>) is the largest food fight in Italy, held every year during the <strong style="color:var(--orange)">Carnevale di Ivrea</strong> — a week-long carnival celebrated in the city of <strong style="color:var(--cream)">Ivrea</strong>, in the Piedmont region of northern Italy.
+        </p>
+        <p class="slide-body" style="margin-bottom:20px;">
+          For three days, thousands of participants split into two opposing sides — <em>horse-drawn cart teams</em> representing tyrannical lords, and <em>foot soldiers on the streets</em> representing the oppressed people — and hurl oranges at each other with full force.
+        </p>
+        <p class="slide-body">
+          It is not merely a fun festival. It is a powerful symbol of <strong style="color:var(--orange)">freedom, resistance</strong>, and the triumph of ordinary people over those who abuse power.
+        </p>
+      </div>
+
+      <div class="anim-fadeup-4">
+        <div class="glass-card" style="margin-bottom:20px;">
+          <div class="card-icon" style="font-size:1.5rem;margin-bottom:12px;">📍</div>
+          <div style="font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--orange);text-transform:uppercase;margin-bottom:6px;">Location</div>
+          <div style="color:var(--cream);font-size:.95rem;">Ivrea, Piedmont, <strong>Italy</strong></div>
+        </div>
+        <div class="glass-card" style="margin-bottom:20px;">
+          <div class="card-icon" style="font-size:1.5rem;margin-bottom:12px;">📅</div>
+          <div style="font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--orange);text-transform:uppercase;margin-bottom:6px;">When</div>
+          <div style="color:var(--cream);font-size:.95rem;">Every February during <strong>Carnevale</strong></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon" style="font-size:1.5rem;margin-bottom:12px;">🍊</div>
+          <div style="font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--orange);text-transform:uppercase;margin-bottom:6px;">Theme</div>
+          <div style="color:var(--cream);font-size:.95rem;">Freedom, Rebellion &amp; Community Spirit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 3 – ORIGIN AND HISTORY               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="bg-overlay"></div>
+  <div class="deco-sphere" style="width:420px;height:420px;left:-80px;top:30%;opacity:.4;"></div>
+  <div class="slide-num">03 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Origin &amp; History</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">How It All <span>Began</span></h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="two-col" style="margin-top:10px;">
+      <div class="anim-fadeup-3">
+        <div class="glass-card">
+          <p class="slide-body" style="margin-bottom:16px;">
+            The festival's roots reach back to <strong style="color:var(--orange)">medieval times</strong>. According to legend, a <strong style="color:var(--cream)">miller's daughter</strong> named <strong style="color:var(--cream)">Violetta</strong> was the catalyst of the revolt.
+          </p>
+          <p class="slide-body" style="margin-bottom:16px;">
+            In the town of Ivrea, a cruel feudal lord exercised the tyrannical right of <em style="color:var(--orange)">"Prima Notte"</em> (First Night) — demanding that he spend the first night with every newly married woman. When Violetta was summoned, she <strong style="color:var(--cream)">refused</strong> and beheaded the tyrant, sparking a revolution among the townspeople.
+          </p>
+          <p class="slide-body">
+            The people then burned down the lord's palace in an act of collective liberation. This legendary act of defiance is what the Battle of Oranges now commemorates every year.
+          </p>
+        </div>
+      </div>
+
+      <div class="anim-fadeup-4">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Medieval Era</div>
+            <div class="timeline-text">A brave miller's daughter named Violetta refuses the feudal lord's unjust demands and beheads him, sparking a community uprising.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">12th–13th Century</div>
+            <div class="timeline-text">Ivrea citizens revolt against their oppressive rulers. The lord's palace is burned to the ground in celebration of newfound freedom.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Early 1800s</div>
+            <div class="timeline-text">The practice of throwing dried beans begins as a symbolic act of rebellion during Carnevale. Over time, oranges replace the beans.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">20th Century</div>
+            <div class="timeline-text">The Battle of Oranges becomes an organized, structured festival with teams, rules, and safety gear — drawing international attention.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Present Day</div>
+            <div class="timeline-text">Over <strong>500,000 kg</strong> of oranges are used in a single festival — attracting tourists from around the world to witness this extraordinary spectacle.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 4 – FESTIVAL CELEBRATION             -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s4">
+  <div class="bg-overlay"></div>
+  <div class="deco-sphere" style="width:500px;height:500px;right:-80px;top:20%;opacity:.5;"></div>
+
+  <!-- Animated mini-oranges -->
+  <div class="float-orange" style="width:55px;height:55px;top:15%;right:10%;animation-duration:8s;opacity:.6;"></div>
+  <div class="float-orange" style="width:30px;height:30px;top:70%;right:5%;animation-duration:6s;animation-delay:-2s;opacity:.5;"></div>
+  <div class="float-orange" style="width:42px;height:42px;top:40%;right:18%;animation-duration:10s;animation-delay:-1s;opacity:.4;"></div>
+
+  <div class="slide-num">04 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Festival Celebration</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">The Grand <span>Battle Today</span></h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="two-col" style="margin-top:10px; gap:36px;">
+      <div class="anim-fadeup-3">
+        <p class="slide-body" style="margin-bottom:20px;">
+          The modern Battle of Oranges is a full-scale, three-day event embedded in the <strong style="color:var(--cream)">Carnevale di Ivrea</strong>. Each year, <strong style="color:var(--orange)">over 400,000 visitors</strong> and participants flood the streets of Ivrea during February.
+        </p>
+        <div class="glass-card" style="margin-bottom:16px;">
+          <div class="card-title" style="font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--orange);text-transform:uppercase;margin-bottom:10px;">⚔️ The Battle Rules</div>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:10px;align-items:flex-start;color:var(--text-dim);font-size:.88rem;line-height:1.6;">
+              <span style="color:var(--orange);flex-shrink:0;">▸</span>
+              Cart teams represent the tyrannical guards — they throw oranges from elevated horse-drawn carts.
+            </li>
+            <li style="display:flex;gap:10px;align-items:flex-start;color:var(--text-dim);font-size:.88rem;line-height:1.6;">
+              <span style="color:var(--orange);flex-shrink:0;">▸</span>
+              Foot soldiers represent the rebelling citizens — they throw oranges back from the ground.
+            </li>
+            <li style="display:flex;gap:10px;align-items:flex-start;color:var(--text-dim);font-size:.88rem;line-height:1.6;">
+              <span style="color:var(--orange);flex-shrink:0;">▸</span>
+              Protective gear (helmets, padding) is worn by cart team members for safety.
+            </li>
+            <li style="display:flex;gap:10px;align-items:flex-start;color:var(--text-dim);font-size:.88rem;line-height:1.6;">
+              <span style="color:var(--orange);flex-shrink:0;">▸</span>
+              Spectators who wear the <em>Phrygian red cap</em> signal they do not wish to be hit.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="anim-fadeup-4">
+        <div class="info-grid cols-2" style="grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="info-card">
+            <span class="card-icon">🐎</span>
+            <div class="card-title">Horse Carts</div>
+            <div class="card-text">Specially decorated carts carry the "aristocrat" team through narrow streets at high speed.</div>
+          </div>
+          <div class="info-card">
+            <span class="card-icon">👥</span>
+            <div class="card-title">9 Rival Teams</div>
+            <div class="card-text">Nine distinct foot-soldier teams, each with unique colors, flags, and uniforms.</div>
+          </div>
+          <div class="info-card">
+            <span class="card-icon">🍊</span>
+            <div class="card-title">500+ Tonnes</div>
+            <div class="card-text">Hundreds of tonnes of oranges are imported from southern Italy specifically for the event.</div>
+          </div>
+          <div class="info-card">
+            <span class="card-icon">🎺</span>
+            <div class="card-title">Music &amp; Parades</div>
+            <div class="card-text">Marching bands, historical parades, and the final bonfire mark the festival's close.</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;" class="glass-card">
+          <div style="font-size:.88rem;line-height:1.7;color:var(--text-dim);">
+            At the end of the three days, scores are tallied and a <strong style="color:var(--cream)">winning team</strong> is declared — but every participant, regardless of outcome, feels the exhilarating spirit of collective <span style="color:var(--orange)">freedom and joy</span>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 5 – SYMBOLISM & MEANING              -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s5">
+  <div class="bg-overlay"></div>
+  <div class="deco-sphere" style="width:350px;height:350px;left:40%;top:10%;opacity:.35;"></div>
+  <div class="slide-num">05 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Symbolism &amp; Meaning</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">What the <span>Oranges</span> Represent</h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="two-col" style="margin-top:10px;gap:48px;">
+      <div class="anim-fadeup-3">
+        <div class="big-quote" style="margin-bottom:24px;">
+          Every orange that flies through the air carries the weight of a thousand years of human longing for freedom.
+        </div>
+        <p class="slide-body">
+          The Battle of Oranges is not just about oranges — it is a living, breathing metaphor. The fruit, the struggle, the crowds, and the chaos all carry deep symbolic weight that connects the modern world to its historical roots.
+        </p>
+      </div>
+
+      <div class="anim-fadeup-4">
+        <div class="symbol-row">
+          <div class="sym-icon">🍊</div>
+          <div>
+            <div class="sym-title">The Oranges</div>
+            <div class="sym-text">Originally, the act of throwing fruit was a form of <strong style="color:var(--cream)">courtship and social protest</strong> combined — a way citizens reclaimed public space and expressed defiance.</div>
+          </div>
+        </div>
+        <div class="symbol-row">
+          <div class="sym-icon">🎠</div>
+          <div>
+            <div class="sym-title">The Horse Carts</div>
+            <div class="sym-text">Represent the <strong style="color:var(--cream)">ruling aristocracy</strong> — powerful, elevated, and protected behind guards, yet ultimately defeated by the masses below.</div>
+          </div>
+        </div>
+        <div class="symbol-row">
+          <div class="sym-icon">🔴</div>
+          <div>
+            <div class="sym-title">The Red Phrygian Cap</div>
+            <div class="sym-text">Worn by those who wish to <strong style="color:var(--cream)">stand apart from the battle</strong>. Historically a symbol of <span style="color:var(--orange)">liberty</span> — it signals solidarity with the cause without direct combat.</div>
+          </div>
+        </div>
+        <div class="symbol-row">
+          <div class="sym-icon">🔥</div>
+          <div>
+            <div class="sym-title">The Burning Palace</div>
+            <div class="sym-text">Symbolises the <strong style="color:var(--cream)">destruction of tyranny</strong>. The bonfire lit at the end of the festival re-enacts this liberation, purging oppression with flame.</div>
+          </div>
+        </div>
+        <div class="symbol-row">
+          <div class="sym-icon">⚔️</div>
+          <div>
+            <div class="sym-title">The Battle Itself</div>
+            <div class="sym-text">Represents the <strong style="color:var(--cream)">eternal struggle</strong> between the powerful and the powerless — and the enduring human spirit that refuses to surrender dignity.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 6 – PARTICIPANTS & CHARACTERS        -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s6">
+  <div class="deco-sphere" style="width:400px;height:400px;right:0;top:50%;transform:translateY(-50%);opacity:.4;"></div>
+  <div class="slide-num">06 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Participants &amp; Roles</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">The <span>Characters</span> of the Battle</h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="three-col anim-fadeup-3" style="margin-top:24px;">
+      <div class="participant-card">
+        <span class="p-icon">👑</span>
+        <div class="p-name">The Mugnaia</div>
+        <div class="p-role">The Heroine – Violetta</div>
+        <div class="p-desc">A young woman chosen to represent the miller's brave daughter, Violetta. She leads the procession dressed in grand attire, symbolising courage and feminine strength in the face of injustice.</div>
+      </div>
+      <div class="participant-card">
+        <span class="p-icon">🐎</span>
+        <div class="p-name">Cart Teams</div>
+        <div class="p-role">The Tyrant's Guards</div>
+        <div class="p-desc">Riders on decorated horse-drawn carts armed with crates of oranges. They represent the aristocratic oppressors — shielded by armour and elevation, but ultimately outnumbered by the people.</div>
+      </div>
+      <div class="participant-card">
+        <span class="p-icon">⚔️</span>
+        <div class="p-name">9 Foot Squads</div>
+        <div class="p-role">The People's Soldiers</div>
+        <div class="p-desc">Nine rival teams of citizen soldiers battle in the piazzas. Each team has its own identity, flag, uniform, and history. They are the heart of the battle — fierce, passionate, and free.</div>
+      </div>
+      <div class="participant-card">
+        <span class="p-icon">🎺</span>
+        <div class="p-name">The General</div>
+        <div class="p-role">Commander of the Festival</div>
+        <div class="p-desc">A costumed figure who oversees the parade and ceremonial aspects of Carnevale, giving official direction and maintaining the sacred traditions of the celebration.</div>
+      </div>
+      <div class="participant-card">
+        <span class="p-icon">🔴</span>
+        <div class="p-name">Spectators</div>
+        <div class="p-role">The Red Cap Wearers</div>
+        <div class="p-desc">Those who wear the <em>red Phrygian cap</em> stand among the crowds but signal they are non-combatants. The cap is a centuries-old symbol of liberty respected by all participants.</div>
+      </div>
+      <div class="participant-card">
+        <span class="p-icon">🏛️</span>
+        <div class="p-name">City of Ivrea</div>
+        <div class="p-role">Guardian of the Tradition</div>
+        <div class="p-desc">The entire municipality of Ivrea organises, funds, and preserves this centuries-old tradition, ensuring it is safely conducted and culturally honoured year after year.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 7 – CULTURAL IMPORTANCE              -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s7">
+  <div class="bg-overlay"></div>
+  <div class="deco-sphere" style="width:450px;height:450px;left:-80px;bottom:-80px;opacity:.4;"></div>
+  <div class="slide-num">07 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Cultural Importance</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">Why It <span>Matters</span> to Italy</h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="two-col" style="margin-top:10px;gap:48px;">
+      <div class="anim-fadeup-3">
+        <p class="slide-body" style="margin-bottom:20px;">
+          The Battle of Oranges is far more than an annual spectacle. It is a <strong style="color:var(--cream)">living cultural institution</strong> that ties together community identity, historical memory, and civic pride in one extraordinary celebration.
+        </p>
+        <p class="slide-body" style="margin-bottom:20px;">
+          For the people of Ivrea, participation in the festival is a <strong style="color:var(--orange)">lifelong commitment</strong>. Families pass down team allegiances across generations. Children grow up knowing exactly which <em>rione</em> (district) they belong to and which team's colours they will one day wear.
+        </p>
+        <p class="slide-body" style="margin-bottom:20px;">
+          Beyond Ivrea, the event has become a <strong style="color:var(--cream)">symbol of Italian carnival culture</strong> — drawing media coverage from around the globe and contributing significantly to the regional economy.
+        </p>
+        <div class="glass-card">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <span style="font-size:1.4rem;">🌍</span>
+            <div style="font-size:.88rem;line-height:1.7;color:var(--text-dim);">
+              The United Nations' <strong style="color:var(--cream)">UNESCO</strong> has recognised the cultural significance of Italian carnivals. The Carnevale di Ivrea, with its Battle of Oranges, stands as one of the most <span style="color:var(--orange)">authentic and oldest living traditions</span> in the world.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-fadeup-4">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="info-card" style="padding:20px 22px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-size:1.8rem;">🤝</span>
+              <div>
+                <div class="card-title">Community Unity</div>
+                <div class="card-text">The festival unites an entire city. Rival teams compete fiercely yet celebrate together — a model of community solidarity.</div>
+              </div>
+            </div>
+          </div>
+          <div class="info-card" style="padding:20px 22px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-size:1.8rem;">📖</span>
+              <div>
+                <div class="card-title">Living History</div>
+                <div class="card-text">No textbook can replace the experience of reliving history through action. The festival makes medieval events tangible and immediate.</div>
+              </div>
+            </div>
+          </div>
+          <div class="info-card" style="padding:20px 22px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-size:1.8rem;">🌐</span>
+              <div>
+                <div class="card-title">Global Appeal</div>
+                <div class="card-text">Over 400,000 visitors attend annually, making it a major cultural tourism event for the entire Piedmont region.</div>
+              </div>
+            </div>
+          </div>
+          <div class="info-card" style="padding:20px 22px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-size:1.8rem;">⚖️</span>
+              <div>
+                <div class="card-title">Message of Justice</div>
+                <div class="card-text">The event carries a universal message — that ordinary people, united in purpose, can overcome any form of tyranny.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 8 – INTERESTING FACTS                -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s8">
+  <div class="deco-sphere" style="width:600px;height:600px;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.3;"></div>
+  <div class="slide-num">08 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <!-- Decorative floating orange -->
+  <div class="float-orange" style="width:80px;height:80px;top:8%;right:8%;animation-duration:9s;opacity:.5;"></div>
+  <div class="float-orange" style="width:45px;height:45px;bottom:12%;left:6%;animation-duration:7s;animation-delay:-3s;opacity:.4;"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Did You Know?</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">Incredible <span>Facts</span></h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="info-grid cols-3 anim-fadeup-3" style="margin-top:24px;gap:20px;">
+      <div class="fact-card">
+        <div class="fact-number">500+</div>
+        <div class="fact-unit">Tonnes of Oranges</div>
+        <div class="fact-desc">Over 500,000 kg of ripe oranges are specially imported from Sicily each year just for this three-day battle.</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">9</div>
+        <div class="fact-unit">Rival Battle Squads</div>
+        <div class="fact-desc">Nine competing foot-soldier teams, each representing a different city district (rione), battle across three designated piazzas.</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">400K+</div>
+        <div class="fact-unit">Annual Visitors</div>
+        <div class="fact-desc">More than 400,000 people attend the Carnevale di Ivrea each year, making it one of Italy's most attended winter festivals.</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">3</div>
+        <div class="fact-unit">Days of Battle</div>
+        <div class="fact-desc">The orange battles happen over three intense days — Sunday, Monday, and Tuesday — culminating in a grand bonfire ceremony on Martedì Grasso.</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">800+</div>
+        <div class="fact-unit">Years of Tradition</div>
+        <div class="fact-desc">The origins of this festival trace back to medieval Ivrea, making it one of the oldest and most continuously celebrated carnivals in the world.</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">100%</div>
+        <div class="fact-unit">Citizen-Powered</div>
+        <div class="fact-desc">The event is entirely organised and funded by the citizens and municipality of Ivrea — a true community celebration with no corporate sponsors.</div>
+      </div>
+    </div>
+
+    <div class="anim-fadeup-4" style="margin-top:24px;">
+      <div class="glass-card" style="text-align:center;padding:20px 32px;">
+        <div style="font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.18em;color:var(--orange);text-transform:uppercase;margin-bottom:8px;">Fun Fact</div>
+        <div style="font-size:.95rem;color:var(--text-dim);line-height:1.7;">After each battle day, the streets of Ivrea are left <strong style="color:var(--cream)">ankle-deep in crushed orange pulp</strong>. The smell of citrus hangs over the city for days, and the juice stains the cobblestones a vivid orange — earning the festival the nickname <em style="color:var(--orange)">"The Juiciest Battle on Earth."</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 9 – CONCLUSION                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s9">
+  <div class="deco-sphere" style="width:550px;height:550px;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.5;"></div>
+  <div class="slide-num">09 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content">
+    <div class="anim-fadeup">
+      <div class="slide-label">Conclusion</div>
+    </div>
+    <h2 class="slide-title anim-fadeup-1">Lessons from <span>Ivrea</span></h2>
+    <div class="section-divider anim-fadeup-2"></div>
+
+    <div class="two-col" style="margin-top:10px;gap:48px;">
+      <div class="anim-fadeup-3">
+        <p class="slide-body" style="margin-bottom:20px;">
+          The Battle of Oranges teaches us that <strong style="color:var(--cream)">culture is never just entertainment</strong>. Every tradition carries within it the memory, the pain, the joy, and the hard-won wisdom of the people who created it.
+        </p>
+        <p class="slide-body" style="margin-bottom:20px;">
+          The chapter from our <strong style="color:var(--orange)">CDC Class 10 English textbook</strong> invites us to look beyond the surface of this unusual festival and discover the deeper human story — one of a community that refused to accept injustice, and chose to remember their defiance through celebration rather than mourning.
+        </p>
+        <p class="slide-body" style="margin-bottom:24px;">
+          In a world where many traditions are fading, the Battle of Oranges stands as a remarkable reminder: <strong style="color:var(--cream)">when a community shares a story, the story never dies.</strong>
+        </p>
+        <div class="cover-line" style="margin:0 0 24px;"></div>
+        <div class="big-quote" style="font-size:1.1rem;">
+          Freedom is not just a word — it is something people fight for, celebrate, and pass down through generations.
+        </div>
+      </div>
+
+      <div class="anim-fadeup-4">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="glass-card" style="padding:22px 24px;">
+            <div style="font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--orange);text-transform:uppercase;margin-bottom:10px;">📚 Key Takeaways</div>
+            <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;">
+              <li style="display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.6;color:var(--text-dim);">
+                <span style="color:var(--orange);flex-shrink:0;font-weight:bold;">01.</span>
+                Culture preserves history in living, participatory form — not just in books.
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.6;color:var(--text-dim);">
+                <span style="color:var(--orange);flex-shrink:0;font-weight:bold;">02.</span>
+                A single act of courage (Violetta's) can reshape the identity of an entire people.
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.6;color:var(--text-dim);">
+                <span style="color:var(--orange);flex-shrink:0;font-weight:bold;">03.</span>
+                Symbols matter — an orange, a red cap, a bonfire all carry centuries of meaning.
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.6;color:var(--text-dim);">
+                <span style="color:var(--orange);flex-shrink:0;font-weight:bold;">04.</span>
+                Community identity is strengthened when people share in a tradition together.
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.6;color:var(--text-dim);">
+                <span style="color:var(--orange);flex-shrink:0;font-weight:bold;">05.</span>
+                Traditions from other cultures broaden our empathy and understanding of the world.
+              </li>
+            </ul>
+          </div>
+          <div class="info-card" style="padding:20px 24px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="font-size:1.5rem;">🌏</span>
+              <div style="font-size:.88rem;line-height:1.7;color:var(--text-dim);">
+                Reading about the Battle of Oranges from Nepal reminds us that <strong style="color:var(--cream)">human stories of justice and freedom transcend borders</strong> — they are universally felt, wherever people live.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SLIDE 10 – THANK YOU                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="slide" id="s10">
+  <!-- Cinematic rings -->
+  <div class="citrus-ring" style="width:700px;height:700px;"></div>
+  <div class="citrus-ring" style="width:500px;height:500px;"></div>
+  <div class="citrus-ring" style="width:300px;height:300px;"></div>
+
+  <div class="light-shaft" style="right:40%;"></div>
+  <div class="light-shaft" style="right:55%;"></div>
+
+  <!-- Many floating oranges for finale -->
+  <div class="float-orange" style="width:120px;height:120px;top:10%;left:5%;animation-duration:8s;"></div>
+  <div class="float-orange" style="width:80px;height:80px;top:70%;left:3%;animation-duration:11s;animation-delay:-2s;"></div>
+  <div class="float-orange" style="width:60px;height:60px;top:20%;right:5%;animation-duration:9s;animation-delay:-1s;"></div>
+  <div class="float-orange" style="width:90px;height:90px;top:65%;right:4%;animation-duration:10s;animation-delay:-4s;"></div>
+  <div class="float-orange" style="width:40px;height:40px;top:45%;left:12%;animation-duration:7s;animation-delay:-3s;"></div>
+  <div class="float-orange" style="width:55px;height:55px;top:80%;right:15%;animation-duration:13s;animation-delay:-5s;"></div>
+  <div class="float-orange" style="width:35px;height:35px;top:15%;left:20%;animation-duration:6s;animation-delay:-2s;"></div>
+  <div class="float-orange" style="width:70px;height:70px;top:55%;right:20%;animation-duration:12s;animation-delay:-6s;"></div>
+
+  <!-- Particles -->
+  <div class="particle" style="width:5px;height:5px;left:15%;animation-duration:14s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:35%;animation-duration:11s;animation-delay:-3s;"></div>
+  <div class="particle" style="width:4px;height:4px;left:55%;animation-duration:16s;animation-delay:-7s;"></div>
+  <div class="particle" style="width:6px;height:6px;left:75%;animation-duration:12s;animation-delay:-2s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:85%;animation-duration:9s;animation-delay:-5s;"></div>
+
+  <div class="deco-sphere" style="width:700px;height:700px;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.6;"></div>
+  <div class="slide-num">10 / 10</div>
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament br"></div>
+
+  <div class="slide-content" style="text-align:center;">
+    <div class="anim-fadeup" style="margin-bottom:20px;">
+      <div class="slide-label" style="justify-content:center;">CDC Nepal · Class 10 · Chapter 2</div>
+    </div>
+    <div class="ty-title anim-fadeup-1">Thank You</div>
+    <div class="cover-line anim-fadeup-2" style="margin:28px auto;"></div>
+    <p class="anim-fadeup-3" style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.18em;color:var(--text-dim);text-transform:uppercase;max-width:500px;margin:0 auto 32px;">
+      The Battle of Oranges — La Battaglia delle Arance
+    </p>
+    <div class="anim-fadeup-4" style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:.85rem;">
+        <span style="color:var(--orange);">📍</span> Ivrea, Italy
+      </div>
+      <div style="width:1px;height:20px;background:var(--glass-border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:.85rem;">
+        <span style="color:var(--orange);">📅</span> Every February
+      </div>
+      <div style="width:1px;height:20px;background:var(--glass-border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:.85rem;">
+        <span style="color:var(--orange);">🍊</span> 500+ Tonnes of Oranges
+      </div>
+      <div style="width:1px;height:20px;background:var(--glass-border);"></div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:.85rem;">
+        <span style="color:var(--orange);">🎓</span> Freedom &amp; Heritage
+      </div>
+    </div>
+    <div class="anim-fadeup-5" style="margin-top:40px;">
+      <div style="display:inline-block;padding:14px 36px;border:1px solid var(--glass-border);border-radius:40px;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.18em;color:var(--text-dim);text-transform:uppercase;background:rgba(255,107,26,.05);backdrop-filter:blur(12px);">
+        Presented with 🍊 from Nepal &nbsp;·&nbsp; Class 10 English
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───── NAV BAR ───── -->
+<nav class="nav-bar" id="navBar">
+  <button onclick="goTo(0)" id="nb0">Cover</button>
+  <div class="nav-progress"></div>
+  <div class="nav-dot" id="nd0" onclick="goTo(0)"></div>
+  <div class="nav-dot" id="nd1" onclick="goTo(1)"></div>
+  <div class="nav-dot" id="nd2" onclick="goTo(2)"></div>
+  <div class="nav-dot" id="nd3" onclick="goTo(3)"></div>
+  <div class="nav-dot" id="nd4" onclick="goTo(4)"></div>
+  <div class="nav-dot" id="nd5" onclick="goTo(5)"></div>
+  <div class="nav-dot" id="nd6" onclick="goTo(6)"></div>
+  <div class="nav-dot" id="nd7" onclick="goTo(7)"></div>
+  <div class="nav-dot" id="nd8" onclick="goTo(8)"></div>
+  <div class="nav-dot" id="nd9" onclick="goTo(9)"></div>
+  <div class="nav-progress"></div>
+  <button onclick="goTo(9)" id="nb9">Thank You</button>
+</nav>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let currentSlide = 0;
+
+function goTo(idx) {
+  idx = Math.max(0, Math.min(totalSlides - 1, idx));
+  currentSlide = idx;
+  slides[idx].scrollIntoView({ behavior: 'smooth' });
+  updateNav();
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+  const pct = ((currentSlide) / (totalSlides - 1)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault(); goTo(currentSlide + 1);
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault(); goTo(currentSlide - 1);
+  }
+});
+
+// Scroll tracking
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const scrollY = window.scrollY;
+      const winH = window.innerHeight;
+      let nearest = 0, minDist = Infinity;
+      slides.forEach((s, i) => {
+        const top = s.getBoundingClientRect().top + scrollY;
+        const dist = Math.abs(scrollY - top);
+        if (dist < minDist) { minDist = dist; nearest = i; }
+      });
+      if (nearest !== currentSlide) {
+        currentSlide = nearest;
+        updateNav();
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+
+// Touch / swipe support
+let touchStartY = 0;
+document.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dy = touchStartY - e.changedTouches[0].clientY;
+  if (Math.abs(dy) > 50) { dy > 0 ? goTo(currentSlide + 1) : goTo(currentSlide - 1); }
+});
+
+// Init
+updateNav();
+document.getElementById('progressBar').style.width = '0%';
+
+// Mouse parallax on cover
+const s1 = document.getElementById('s1');
+s1.addEventListener('mousemove', e => {
+  const cx = s1.offsetWidth / 2;
+  const cy = s1.offsetHeight / 2;
+  const dx = (e.clientX - cx) / cx;
+  const dy = (e.clientY - cy) / cy;
+  s1.querySelectorAll('.float-orange').forEach((o, i) => {
+    const depth = (i + 1) * 8;
+    o.style.transform = `translate(${dx * depth}px, ${dy * depth}px)`;
+  });
+});
+</script>
+</body>
+</html>
